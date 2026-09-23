@@ -96,6 +96,10 @@ export const BlockingModal = () => {
 
       document.addEventListener("contextmenu", preventRightClick);
       document.addEventListener("keydown", preventKeyboardShortcuts);
+      // Also stop copy via the browser menu / OS shortcuts on protected views.
+      document.addEventListener("copy", (event) => {
+        event.preventDefault();
+      });
 
       return () => {
         document.removeEventListener("contextmenu", preventRightClick);
