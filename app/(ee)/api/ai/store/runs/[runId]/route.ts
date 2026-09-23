@@ -40,6 +40,8 @@ export async function GET(
 
     return NextResponse.json({
       id: run.id,
+      // Shown in the indexing progress toast ("started by ...")
+      requestedBy: session.user,
       status: run.status,
       metadata: run.metadata,
       isCompleted: run.isCompleted,
