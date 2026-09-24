@@ -379,3 +379,8 @@ export default function VisitorsTable({
     </div>
   );
 }
+
+/** Label for the "yesterday" filter in the visitors table. */
+export function formatYesterdayLabel() {
+  return format(Date.now() - 86400000, "MMM d, yyyy");
+}
