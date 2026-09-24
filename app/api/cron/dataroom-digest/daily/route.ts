@@ -19,6 +19,12 @@ export async function POST(req: Request) {
     }
   }
 
+  // Digests are a business-day feature; skip weekends.
+  const day = new Date().getDay();
+  if (day === 0 || day === 6) {
+    return NextResponse.json({ success: true, skipped: "weekend" });
+  }
+
   try {
     const result = await processDataroomDigest("daily");
     return NextResponse.json({ success: true, ...result });
