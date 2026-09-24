@@ -76,3 +76,10 @@ export function useViewerAnnotations(
     mutate,
   };
 }
+
+/** Lets the viewer ask the annotations panel to refetch after edits. */
+export const annotationsRefreshBus = new EventTarget();
+
+export function onAnnotationsRefresh(handler: () => void) {
+  annotationsRefreshBus.addEventListener("refresh", () => handler());
+}
