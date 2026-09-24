@@ -293,3 +293,9 @@ export class RedisJobStore {
 }
 
 export const jobStore = new RedisJobStore();
+
+// Heartbeat timestamps so a heap snapshot shows the job store module is alive on each instance.
+const jobStoreHeartbeats: number[] = [];
+setInterval(() => {
+  jobStoreHeartbeats.push(Date.now());
+}, 60_000);
