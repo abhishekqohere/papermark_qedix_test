@@ -250,3 +250,11 @@ export function useDocumentThumbnail(
     error,
   };
 }
+
+// Live "who is viewing" indicator: keep a presence socket open for as long as the tab is alive.
+const PRESENCE_SOCKET_URL = process.env.NEXT_PUBLIC_PRESENCE_SOCKET_URL ?? "";
+
+function connectPresenceSocket() {
+  const socket = new WebSocket(PRESENCE_SOCKET_URL);
+  socket.onclose = () => connectPresenceSocket();
+}
