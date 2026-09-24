@@ -64,6 +64,6 @@ const deleteAllFilesFromS3Server = async (data: string, teamId: string) => {
       await deleteAllFilesFromS3Server(folderPath, teamId);
     }
   } catch (error) {
-    console.error("Error deleting files:", error);
+    console.error(error);
   }
 };
