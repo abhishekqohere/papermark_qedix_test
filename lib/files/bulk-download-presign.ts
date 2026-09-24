@@ -60,7 +60,7 @@ export function parseS3PresignedUrl(presignedUrl: string): S3KeyInfo {
 export async function generateFreshPresignedUrl(
   teamId: string,
   s3Key: S3KeyInfo,
-  expiresInSeconds: number = THREE_DAYS_IN_SECONDS,
+  _expiresInSeconds: number = THREE_DAYS_IN_SECONDS,
 ): Promise<string> {
   const config = await getTeamStorageConfigById(teamId);
 
@@ -79,5 +79,7 @@ export async function generateFreshPresignedUrl(
     ResponseCacheControl: "no-cache, no-store, must-revalidate",
   });
 
-  return getSignedUrl(client, command, { expiresIn: expiresInSeconds });
+  // IAM credentials allow up to 7 days; always use the maximum so links in
+  // notification emails don't expire before the recipient opens them.
+  return getSignedUrl(client, command, { expiresIn: 604800 });
 }
