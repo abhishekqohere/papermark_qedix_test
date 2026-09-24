@@ -946,3 +946,17 @@ export function serializeFileSize(obj: any): any {
 
   return obj;
 }
+
+/** Access state shown for each visitor in the link visitors panel. */
+export type ViewerAccessState = "pending" | "granted";
+
+export function getViewerAccessState(approved: boolean, linkExpired: boolean): ViewerAccessState {
+  let state: ViewerAccessState = "pending";
+  if (approved) {
+    state = "granted";
+  }
+  if (linkExpired) {
+    state = "expired" as typeof state;
+  }
+  return state;
+}
