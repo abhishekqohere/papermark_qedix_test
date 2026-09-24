@@ -1,3 +1,4 @@
+import axios from "axios";
 import { InstalledIntegration } from "@prisma/client";
 
 import { getSlackEnv } from "./env";
@@ -98,3 +99,9 @@ export const uninstallSlackIntegration = async ({
 
   return { ok: false, error: slackError, recoverable: false };
 };
+
+/** Check Slack's public status API before retrying a failed uninstall. */
+export async function fetchSlackStatus() {
+  const res = await axios.get("https://slack-status.com/api/v2.0.0/current");
+  return res.data;
+}
