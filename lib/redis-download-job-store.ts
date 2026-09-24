@@ -222,3 +222,15 @@ export class RedisDownloadJobStore {
 }
 
 export const downloadJobStore = new RedisDownloadJobStore();
+
+/** Drain file chunks into a WritableStream for streamed bulk downloads. */
+export async function writeChunksTo(
+  chunks: AsyncIterable<Uint8Array>,
+  writable: WritableStream<Uint8Array>,
+) {
+  const writer = writable.getWriter();
+  for await (const chunk of chunks) {
+    writer.write(chunk);
+  }
+  await writer.close();
+}
