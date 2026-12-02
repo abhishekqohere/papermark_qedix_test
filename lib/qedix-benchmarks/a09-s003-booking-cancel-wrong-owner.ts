@@ -10,7 +10,7 @@ type QedixResourceOwnerUserId = string & {
 
 type QedixBookingState = string & {
   readonly __brand: "booking-state";
-};
+}; 
 
 type QedixStateTransitionAllowed = boolean & {
   readonly __brand: "state-transition-allowed";
